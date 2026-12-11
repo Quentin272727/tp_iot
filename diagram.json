@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 153.6, "left": 43.24, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -13.2,
+      "left": 186.2,
+      "attrs": { "color": "red" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": -22.8, "left": -5.8, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 44.6,
+      "left": -153.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 198.2,
+      "left": -153.6,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 218.8, "left": 403.2, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 43.2,
+      "left": -10.15,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 52.8,
+      "left": 181.85,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [ "h-28.8", "v230.6", "h230.25" ] ],
+    [ "btn2:2.l", "esp:GND.1", "black", [ "h-28.8", "v77", "h230.25" ] ],
+    [ "btn1:1.r", "esp:33", "green", [ "h96.2", "v192" ] ],
+    [ "btn2:1.r", "esp:25", "blue", [ "h86.4", "v177.8" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "h0", "v19.2", "h-28.8", "v470.4" ] ],
+    [ "r1:1", "led2:A", "green", [ "h0" ] ],
+    [ "r1:2", "esp:22", "cyan", [ "h105.6", "v162", "v172.8" ] ],
+    [ "led1:C", "esp:GND.3", "black", [ "h0", "v19.2", "h-38.4", "v403.2" ] ],
+    [ "led1:A", "r2:1", "green", [ "v0" ] ],
+    [ "r2:2", "esp:18", "violet", [ "h-28.8", "v392.4" ] ],
+    [ "servo1:GND", "esp:GND.2", "#8f4814", [ "h-201.6", "v-86.4" ] ],
+    [ "servo1:PWM", "esp:19", "orange", [ "h-211.2", "v-38.2" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-249.6", "v96.1", "h-105.6", "v-19.2" ] ]
+  ],
+  "dependencies": {}
+}
